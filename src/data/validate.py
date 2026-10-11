@@ -55,7 +55,7 @@ def validate_transactions(df, known_markets=None, strict=False):
         rules["unknown_market"] = ~df.market_id.isin(set(known_markets)) & df.market_id.notna()
 
     ok = ~rules.any(axis=1)                                      # duplicates judged among valid rows only
-        dup_rows = df.index[ok][df.loc[ok, "order_id"].duplicated().to_numpy()]   # first occurrence is kept
+    dup_rows = df.index[ok][df.loc[ok, "order_id"].duplicated().to_numpy()]   # first occurrence is kept
     rules["duplicate_order_id"] = df.index.isin(dup_rows)
 
     clean, rejected = _split(df, rules, strict, "transactions")
