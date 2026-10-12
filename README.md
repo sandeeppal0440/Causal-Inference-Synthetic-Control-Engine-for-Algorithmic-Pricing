@@ -1,17 +1,18 @@
-# Data ingestion - Day 1 (branch: feature/data-ingestion)
+# Regional transaction ingestion (Day 1) - feature/data-ingestion
 
-Loads regional transactions and competitor price telemetry, validates them, and saves clean data.
+Loads regional transactions and competitor price telemetry (INR + USD), repairs what is safely repairable,
+quarantines what is not, and writes clean data plus a report. Chunked: memory stays flat for big files.
 
-## Run
+## Run (PowerShell, from the folder that contains `src\`)
 ```powershell
 pip install -r requirements.txt
-python -m src.pipeline            # reads data/raw, writes data/processed
-python -m src.pipeline --strict   # stop with an error on the first invalid row
-python -m pytest -q tests
+python -m src.pipeline                       # reads data\raw, writes data\processed
+python -m src.pipeline --strict              # stop with an error on the first bad row
+python -m src.pipeline --raw-dir data\sample\raw --out-dir data\sample\processed   # tiny sample, runs in a second
+python -m pytest -q tests                    # 14 tests
 ```
-Put the raw files in `data/raw/`: `transactions.csv`, `competitor_prices.csv`, `market_attributes.csv`.
+Outputs in `data\processed\`: validated_transactions.csv, rejected_transactions.csv, validated_competitor_prices.csv,
+rejected_competitor_prices.csv, ingestion_report.json.
 
-## Outputs (`data/processed/`)
-validated_transactions.csv, validated_competitor_prices.csv, rejected_*.csv (bad rows + reason), validation_report.json
-
-Details: `docs/data_schema.md`
+Docs: `docs\data_schema.md` (columns and rules), `docs\week1_plan.md` (structure and plan).
+Regenerate the dataset: `python tools\generate_day1_dataset.py data\raw`  (then copy ground_truth / answer key to data\validation).

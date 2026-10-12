@@ -1,5 +1,6 @@
 data/raw/
 data/processed/
+data/validation/
 __pycache__/
 *.pyc
 .pytest_cache/

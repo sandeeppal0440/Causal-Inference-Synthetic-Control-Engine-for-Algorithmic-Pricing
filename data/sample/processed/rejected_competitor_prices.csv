@@ -1,0 +1,6 @@
+_source_row,date,region,product_id,competitor,competitor_price_inr,competitor_price_usd,fx_inr_per_usd,promo_flag,in_stock_rate,reject_reason
+161,2025-11-03,Mangaluru,P001,Competitor B,-12.5,6.8457,88.7062,0,0.857,non_positive_price
+312,2025-07-07,Udupi,P002,Competitor B,0,1.7584,86.3005,1,0.871,non_positive_price
+315,2025-03-24,Karwar,P007,Competitor A,0,5.9392,85.6796,0,0.99,non_positive_price
+316,2024-10-21,Karwar,P008,Competitor A,-12.5,38.4473,84.3964,0,0.907,non_positive_price
+317,2025-03-03,Shivamogga,P001,Competitor A,0,6.6668,85.8964,0,0.996,non_positive_price

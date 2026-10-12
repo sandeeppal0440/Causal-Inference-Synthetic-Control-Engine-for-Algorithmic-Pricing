@@ -1,0 +1,52 @@
+{
+  "transactions": {
+    "rows_in": 972,
+    "rows_clean": 886,
+    "rows_rejected": 86,
+    "rejection_rate_pct": 8.848,
+    "rejected_by_reason": {
+      "invalid_date": 8,
+      "date_out_of_range": 8,
+      "missing_region": 8,
+      "unknown_region": 8,
+      "invalid_quantity": 8,
+      "missing_price_and_revenue": 8,
+      "invalid_price": 8,
+      "invalid_discount": 8,
+      "revenue_mismatch": 8,
+      "usd_inr_mismatch": 8,
+      "duplicate_transaction_id": 6
+    },
+    "repairs": {
+      "region_name": 13,
+      "missing_price": 8,
+      "date_format": 8,
+      "price_format": 8
+    },
+    "warnings": {
+      "zero_price_kept": 8
+    },
+    "date_range": [
+      "2024-10-01",
+      "2024-10-23"
+    ],
+    "regions": 24,
+    "products": 8,
+    "total_revenue_inr": 527625.1,
+    "total_revenue_usd": 6277.73,
+    "region_days_without_sales": 74
+  },
+  "competitor_prices": {
+    "rows_in": 317,
+    "rows_clean": 312,
+    "rows_rejected": 5,
+    "rejected_by_reason": {
+      "non_positive_price": 5
+    },
+    "repairs": {
+      "region_name": 5
+    },
+    "missing_price_rows_kept": 5,
+    "missing_stock_rate_rows_kept": 5
+  }
+}

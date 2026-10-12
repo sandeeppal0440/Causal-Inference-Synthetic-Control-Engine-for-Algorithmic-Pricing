@@ -1,19 +1,21 @@
-"""Day 1 - read raw transactions and enrich them with region / date / week."""
+"""Day 1 - read raw transactions in chunks. Everything is read as TEXT so no value is silently changed."""
 import pandas as pd
+from .. import config as C
 
 
-def load_transactions(path):
-    """Read the raw CSV as text-safe types. Validation happens in validate.py, not here."""
-    return pd.read_csv(path, dtype={"order_id": "string", "market_id": "string",
-                                    "category": "string", "channel": "string"})
+def load_transactions(path, chunksize=None):
+    """chunksize=None -> one DataFrame. chunksize=N -> iterator of DataFrames (flat memory for big files).
+    `_source_row` is the row number in the file (1-based), kept so every rejected row can be traced back."""
+    kw = dict(dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    if chunksize is None:
+        df = pd.read_csv(path, **kw)
+        df.insert(0, "_source_row", range(1, len(df) + 1))
+        return df
 
-
-def add_region_and_dates(clean: pd.DataFrame, attributes_path) -> pd.DataFrame:
-    """Add region (from market_attributes), product, date, week_start (Monday) and revenue."""
-    attrs = pd.read_csv(attributes_path, usecols=["market_id", "region"])
-    out = clean.merge(attrs, on="market_id", how="left", validate="m:1")
-    out["product"] = out["category"]
-    out["date"] = out["order_timestamp"].dt.normalize()
-    out["week_start"] = out["date"] - pd.to_timedelta(out["date"].dt.weekday, unit="D")
-    out["revenue_usd"] = out["order_value_usd"]          # order_value_usd is already the order total
-    return out
+    def gen():
+        start = 1
+        for ch in pd.read_csv(path, chunksize=chunksize, **kw):
+            ch.insert(0, "_source_row", range(start, start + len(ch)))
+            start += len(ch)
+            yield ch
+    return gen()
