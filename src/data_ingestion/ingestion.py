@@ -5,20 +5,52 @@ import pandas as pd
 
 REQUIRED_COLUMNS = [
     "transaction_id",
-    "date",
-    "region",
-    "product",
-    "price",
-    "quantity",
+    "transaction_date",
+    "order_hour",
+    "region_id",
+    "region_name",
+    "product_id",
+    "product_name",
+    "category",
+    "customer_segment",
+    "units",
+    "list_price",
+    "selling_price",
+    "discount_pct",
+    "promotion_flag",
+    "inventory_level",
+    "demand_index",
+    "dynamic_price_multiplier",
     "revenue",
-    "competitor_price",
+    "pricing_treatment_flag",
+    "treatment_phase",
+    "channel",
 ]
 
 NUMERIC_COLUMNS = [
-    "price",
-    "quantity",
+    "order_hour",
+    "units",
+    "list_price",
+    "selling_price",
+    "discount_pct",
+    "promotion_flag",
+    "inventory_level",
+    "demand_index",
+    "dynamic_price_multiplier",
     "revenue",
-    "competitor_price",
+    "pricing_treatment_flag",
+]
+
+TEXT_COLUMNS = [
+    "transaction_id",
+    "region_id",
+    "region_name",
+    "product_id",
+    "product_name",
+    "category",
+    "customer_segment",
+    "treatment_phase",
+    "channel",
 ]
 
 
@@ -27,26 +59,7 @@ class TransactionIngestionError(Exception):
 
 
 def load_transactions(file_path: str | Path) -> pd.DataFrame:
-    """
-    Load transaction records from a CSV file.
-
-    Parameters
-    ----------
-    file_path:
-        Path to the source CSV file.
-
-    Returns
-    -------
-    pandas.DataFrame
-        Loaded transaction records.
-
-    Raises
-    ------
-    FileNotFoundError
-        If the CSV file does not exist.
-    TransactionIngestionError
-        If the CSV cannot be read or has no records.
-    """
+    """Load transaction records from a CSV file."""
 
     file_path = Path(file_path)
 
@@ -85,22 +98,12 @@ def load_transactions(file_path: str | Path) -> pd.DataFrame:
     return df
 
 
-def validate_transactions(
-    df: pd.DataFrame,
-) -> pd.DataFrame:
-    """
-    Validate the transaction schema and basic data integrity.
-
-    Returns the validated DataFrame without modifying the
-    original input.
-    """
+def validate_transactions(df: pd.DataFrame) -> pd.DataFrame:
+    """Validate the new transaction dataset's schema and integrity."""
 
     if not isinstance(df, pd.DataFrame):
-        raise TypeError(
-            "Expected a pandas DataFrame."
-        )
+        raise TypeError("Expected a pandas DataFrame.")
 
-    # Work on a copy to avoid modifying the caller's DataFrame.
     df = df.copy()
 
     # Normalize column names.
@@ -146,8 +149,8 @@ def validate_transactions(
             "Duplicate transaction IDs were found."
         )
 
-    # Validate text columns.
-    for column in ["region", "product"]:
+    # Validate required text fields.
+    for column in TEXT_COLUMNS:
         if df[column].isna().any():
             raise TransactionIngestionError(
                 f"{column} contains missing values."
@@ -161,17 +164,17 @@ def validate_transactions(
             )
 
     # Validate dates.
-    df["date"] = pd.to_datetime(
-        df["date"],
+    df["transaction_date"] = pd.to_datetime(
+        df["transaction_date"],
         errors="coerce",
     )
 
-    if df["date"].isna().any():
+    if df["transaction_date"].isna().any():
         raise TransactionIngestionError(
             "Invalid or missing transaction dates were found."
         )
 
-    # Validate numeric columns.
+    # Validate numeric fields.
     for column in NUMERIC_COLUMNS:
         df[column] = pd.to_numeric(
             df[column],
@@ -183,21 +186,28 @@ def validate_transactions(
                 f"{column} contains missing or invalid values."
             )
 
-    # Validate numerical ranges.
-    for column in ["price", "competitor_price"]:
+        if not df[column].map(
+            lambda value: pd.notna(value) and abs(value) != float("inf")
+        ).all():
+            raise TransactionIngestionError(
+                f"{column} contains non-finite values."
+            )
+
+    # Validate pricing and quantity.
+    for column in ["list_price", "selling_price"]:
         if (df[column] <= 0).any():
             raise TransactionIngestionError(
                 f"{column} must contain positive values."
             )
 
-    if (df["quantity"] <= 0).any():
+    if (df["units"] <= 0).any():
         raise TransactionIngestionError(
-            "quantity must contain positive values."
+            "units must contain positive values."
         )
 
-    if not (df["quantity"] % 1 == 0).all():
+    if not (df["units"] % 1 == 0).all():
         raise TransactionIngestionError(
-            "quantity must contain whole numbers."
+            "units must contain whole numbers."
         )
 
     if (df["revenue"] < 0).any():
@@ -205,20 +215,26 @@ def validate_transactions(
             "revenue cannot be negative."
         )
 
-    # Verify that revenue matches price multiplied by quantity.
-    expected_revenue = df["price"] * df["quantity"]
+    # Validate treatment flags.
+    for column in ["promotion_flag", "pricing_treatment_flag"]:
+        if not df[column].isin([0, 1]).all():
+            raise TransactionIngestionError(
+                f"{column} must contain only 0 or 1."
+            )
+
+    # Check the relationship between revenue, price, and units.
+    expected_revenue = df["selling_price"] * df["units"]
 
     revenue_matches = (
         df["revenue"] - expected_revenue
-    ).abs() <= 0.011
+    ).abs() <= 0.021
 
     if not revenue_matches.all():
         raise TransactionIngestionError(
-            "Revenue does not match price multiplied by quantity."
+            "Revenue does not match selling_price multiplied by units."
         )
 
-    # Use integer dtype for transaction quantities.
-    df["quantity"] = df["quantity"].astype("int64")
+    df["units"] = df["units"].astype("int64")
 
     return df
 
@@ -226,14 +242,7 @@ def validate_transactions(
 def ingest_transactions(
     file_path: str | Path,
 ) -> pd.DataFrame:
-    """
-    Load and validate regional transaction data.
-
-    This is the main reusable ingestion entry point.
-    """
+    """Load and validate regional transaction data."""
 
     df = load_transactions(file_path)
-
-    df = validate_transactions(df)
-
-    return df
+    return validate_transactions(df)

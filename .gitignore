@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+# Track the cleaned dataset required for the project
+!data/processed/
+data/processed/*
+!data/processed/regional_transactions_cleaned.csv
