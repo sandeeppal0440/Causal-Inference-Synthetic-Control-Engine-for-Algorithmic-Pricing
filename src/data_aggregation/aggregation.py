@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 
 
-# Required columns from the cleaned transaction dataset
+# Required columns from the cleaned transaction dataset.
 REQUIRED_COLUMNS = [
     "transaction_id",
     "transaction_date",
@@ -16,7 +16,7 @@ REQUIRED_COLUMNS = [
     "pricing_treatment_flag",
 ]
 
-# Additional columns required for Day 3
+# Additional columns required for product-level aggregation.
 PRODUCT_REQUIRED_COLUMNS = [
     "product_id",
     "product_name",
@@ -34,7 +34,8 @@ def prepare_transactions(df: pd.DataFrame) -> pd.DataFrame:
         raise ValueError("The transaction dataset is empty.")
 
     missing_columns = [
-        column for column in REQUIRED_COLUMNS
+        column
+        for column in REQUIRED_COLUMNS
         if column not in df.columns
     ]
 
@@ -43,7 +44,7 @@ def prepare_transactions(df: pd.DataFrame) -> pd.DataFrame:
             f"Missing required columns: {missing_columns}"
         )
 
-    # Copy the DataFrame to avoid modifying the caller's input.
+    # Copy the DataFrame to avoid modifying the original.
     df = df.copy(deep=True)
 
     # Validate transaction identifiers.
@@ -63,7 +64,7 @@ def prepare_transactions(df: pd.DataFrame) -> pd.DataFrame:
     if df["region_name"].isna().any():
         raise ValueError("Missing region_name values were found.")
 
-    # Convert transaction dates to datetime.
+    # Convert and validate transaction dates.
     df["transaction_date"] = pd.to_datetime(
         df["transaction_date"],
         errors="coerce",
@@ -74,8 +75,10 @@ def prepare_transactions(df: pd.DataFrame) -> pd.DataFrame:
             "Invalid or missing transaction dates were found."
         )
 
-    # Normalize dates to remove time components.
-    df["transaction_date"] = df["transaction_date"].dt.normalize()
+    # Remove time components from dates.
+    df["transaction_date"] = (
+        df["transaction_date"].dt.normalize()
+    )
 
     # Convert required numeric columns.
     numeric_columns = [
@@ -109,9 +112,16 @@ def prepare_transactions(df: pd.DataFrame) -> pd.DataFrame:
     if (df["units"] <= 0).any():
         raise ValueError("Units must be greater than zero.")
 
-    # Validate selling price.
+    if not (df["units"] % 1 == 0).all():
+        raise ValueError("Units must contain whole numbers.")
+
+    # Validate selling prices.
     if (df["selling_price"] < 0).any():
         raise ValueError("Selling prices cannot be negative.")
+
+    # Validate revenue.
+    if (df["revenue"] < 0).any():
+        raise ValueError("Revenue cannot be negative.")
 
     # Validate the treatment flag.
     if not df["pricing_treatment_flag"].isin([0, 1]).all():
@@ -170,7 +180,9 @@ def _aggregate_by_period(
         "control_revenue",
     ]
 
-    grouped[monetary_columns] = grouped[monetary_columns].round(2)
+    grouped[monetary_columns] = (
+        grouped[monetary_columns].round(2)
+    )
 
     grouped["average_demand_index"] = (
         grouped["average_demand_index"].round(4)
@@ -186,9 +198,10 @@ def _aggregate_by_period(
     for column in count_columns:
         grouped[column] = grouped[column].astype(int)
 
-    return grouped.sort_values(
-        group_columns
-    ).reset_index(drop=True)
+    return (
+        grouped.sort_values(group_columns)
+        .reset_index(drop=True)
+    )
 
 
 def aggregate_daily(df: pd.DataFrame) -> pd.DataFrame:
@@ -207,7 +220,7 @@ def aggregate_daily(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def aggregate_weekly(df: pd.DataFrame) -> pd.DataFrame:
-    """Create one record per week and region. Weeks start on Monday."""
+    """Create one record per week and region; weeks start Monday."""
 
     prepared = prepare_transactions(df)
 
@@ -229,6 +242,28 @@ def aggregate_weekly(df: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def aggregate_transactions(
+    df: pd.DataFrame,
+    frequency: str = "daily",
+) -> pd.DataFrame:
+    """Aggregate transactions using the requested time frequency."""
+
+    if not isinstance(frequency, str):
+        raise TypeError("frequency must be a string.")
+
+    frequency = frequency.strip().lower()
+
+    if frequency == "daily":
+        return aggregate_daily(df)
+
+    if frequency == "weekly":
+        return aggregate_weekly(df)
+
+    raise ValueError(
+        f"Unsupported aggregation frequency: {frequency}"
+    )
+
+
 def validate_aggregation(
     original: pd.DataFrame,
     aggregated: pd.DataFrame,
@@ -245,7 +280,8 @@ def validate_aggregation(
     ]
 
     missing_columns = [
-        column for column in required_columns
+        column
+        for column in required_columns
         if column not in aggregated.columns
     ]
 
@@ -305,9 +341,10 @@ def aggregate_daily_by_region_product(
     if df.empty:
         raise ValueError("The transaction dataset is empty.")
 
-    # Validate Day 3 product columns.
+    # Validate product columns.
     missing_product_columns = [
-        column for column in PRODUCT_REQUIRED_COLUMNS
+        column
+        for column in PRODUCT_REQUIRED_COLUMNS
         if column not in df.columns
     ]
 
@@ -316,7 +353,7 @@ def aggregate_daily_by_region_product(
             f"Missing required columns: {missing_product_columns}"
         )
 
-    # Reuse Day 2 validation and preparation.
+    # Reuse the existing transaction preparation function.
     prepared = prepare_transactions(df)
 
     # Validate product information.
@@ -335,8 +372,7 @@ def aggregate_daily_by_region_product(
     product_description_counts = (
         prepared.groupby("product_id")[
             ["product_name", "category"]
-        ]
-        .nunique()
+        ].nunique()
     )
 
     if (product_description_counts > 1).any().any():
@@ -344,7 +380,7 @@ def aggregate_daily_by_region_product(
             "A product_id has inconsistent product names or categories."
         )
 
-    # Common merge grain: date + region + product.
+    # Define the aggregation grain.
     group_columns = [
         "transaction_date",
         "region_id",
@@ -408,11 +444,12 @@ def aggregate_daily_by_region_product(
         aggregated["average_demand_index"].round(4)
     )
 
-    aggregated = aggregated.sort_values(
-        group_columns
-    ).reset_index(drop=True)
+    aggregated = (
+        aggregated.sort_values(group_columns)
+        .reset_index(drop=True)
+    )
 
-    # Validate unique merge keys.
+    # Validate unique aggregation keys.
     if aggregated.duplicated(group_columns).any():
         raise ValueError(
             "Duplicate date-region-product combinations found."
@@ -444,7 +481,9 @@ def aggregate_daily_by_region_product(
         + aggregated["control_transaction_count"]
     )
 
-    if not reconciled_counts.equals(aggregated["transaction_count"]):
+    if not reconciled_counts.equals(
+        aggregated["transaction_count"]
+    ):
         raise ValueError(
             "Treated/control transaction counts do not reconcile."
         )
@@ -465,3 +504,4 @@ def aggregate_daily_by_region_product(
         )
 
     return aggregated
+
