@@ -1,0 +1,13 @@
+metric,value
+input_rows,23348
+exact_duplicates_removed,20
+clean_telemetry_rows,23328
+missing_prices_before_cleaning,35
+prices_imputed,35
+missing_prices_after_cleaning,0
+unique_dates,243
+unique_regions,8
+unique_products,6
+unique_competitors,2
+aggregated_rows,11664
+aggregate_duplicate_keys,0
