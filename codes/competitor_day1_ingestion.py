@@ -1,9 +1,6 @@
 from pathlib import Path
 import pandas as pd
 
-import code.competitor_day1_ingestion as competitor_day1_ingestion
-
-
 # ============================================================
 # 1. PROJECT PATHS
 # ============================================================
@@ -33,7 +30,7 @@ def load_competitor_data(file_path):
 
     print("\nLoading competitor pricing dataset...")
 
-    df = pd.read_csv("C:\\Users\\sande\\Downloads\\Casual_pricing\\shared_data\\competitor_pricing.csv")
+    df = pd.read_csv("C:\\Users\\sande\\Downloads\\Casual_Pricing\\competitor_pricing.csv")
 
     print("Dataset loaded successfully.")
     print(f"Rows    : {df.shape[0]}")
