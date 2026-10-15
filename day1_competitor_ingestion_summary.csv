@@ -1,0 +1,15 @@
+metric,value
+total_rows,23348
+total_columns,20
+unique_quote_ids,23328
+unique_regions,8
+unique_products,6
+unique_competitors,2
+minimum_date,2026-01-01 00:00:00
+maximum_date,2026-08-31 00:00:00
+missing_competitor_price,36
+duplicate_quote_ids,40
+duplicate_rows,40
+invalid_prices,0
+invalid_dates,0
+invalid_timestamps,0
