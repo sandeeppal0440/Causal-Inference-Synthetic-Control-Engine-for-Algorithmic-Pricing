@@ -1,0 +1,4 @@
+market_position,observations,avg_our_price,avg_competitor_price,avg_price_gap,avg_price_gap_pct,avg_relative_price_index
+Above Market,1581,95.5554,92.2486,3.3069,3.6119,103.6119
+At Market,6959,92.8899,92.8762,0.0137,0.0103,100.0103
+Below Market,3120,85.0579,90.079,-5.0212,-5.3941,94.6059
