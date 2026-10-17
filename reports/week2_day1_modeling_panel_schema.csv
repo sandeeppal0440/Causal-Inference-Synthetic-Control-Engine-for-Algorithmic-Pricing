@@ -1,0 +1,14 @@
+field,source_column,required,status,definition
+date,transaction_date,Yes,Mapped,Daily observation date.
+region_id,region_id,Yes,Mapped,Geographic market identifier.
+product_id,product_id,Depends on unit grain,Mapped,Product identifier used for market-product units.
+market_id,Derived,Yes,Created at region_product grain,Unit identifier used with date as the panel key.
+outcome,total_revenue,Yes,Mapped; confirm intended causal outcome,Numeric outcome used for causal analysis.
+own_price,Not available,Optional / confirm with team,Not found,Potential pricing covariate or model feature.
+competitor_price,Not available,Optional / confirm with team,Not found,Potential pricing covariate or model feature.
+discount_pct,Not available,Optional / confirm with team,Not found,Potential pricing covariate or model feature.
+promotion_flag,Not available,Optional / confirm with team,Not found,Potential pricing covariate or model feature.
+quantity,Not available,Optional / confirm with team,Not found,Potential pricing covariate or model feature.
+is_treated,To be defined,Before causal estimation,Pending team decision,1 for the treated unit; 0 for donor/control units.
+post_treatment,To be defined,Before causal estimation,Pending intervention date,1 on/after the agreed intervention date.
+pre_treatment,Derived later,For Synthetic Control,Not generated on Day 1,Observations before the agreed intervention date.
