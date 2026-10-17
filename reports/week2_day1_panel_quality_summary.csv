@@ -1,0 +1,14 @@
+metric,value
+input_file,outputs\regional_product_daily_aggregated_new.csv
+input_rows,11660
+input_columns,16
+unique_markets,48
+unique_dates,243
+date_start,2026-01-01
+date_end,2026-08-31
+rows_missing_date_region_or_outcome,0
+rows_missing_product,0
+rows_in_duplicate_market_date_groups,0
+duplicate_market_date_groups,0
+selected_outcome_source,total_revenue
+selected_unit_grain,region_product
