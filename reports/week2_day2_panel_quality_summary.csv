@@ -1,0 +1,22 @@
+metric,value
+input_file,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week2_day1_modeling_panel_candidate.csv
+input_rows,11660
+input_columns,27
+date_source_column,date
+market_source_column,market_id
+product_source_column,product_id
+outcome_source_column,outcome
+panel_key_columns,"date, market_id, product_id"
+missing_date_rows,0
+missing_market_rows,0
+missing_product_rows,0
+missing_outcome_rows,0
+duplicate_panel_key_rows,0
+duplicate_panel_key_groups,0
+duplicate_extra_rows,0
+minimum_date,2026-01-01
+maximum_date,2026-08-31
+intervention_date,NOT_CONFIGURED
+treated_market_ids,NOT_CONFIGURED
+pre_post_labels_configured,NO
+treatment_indicator_configured,NO
