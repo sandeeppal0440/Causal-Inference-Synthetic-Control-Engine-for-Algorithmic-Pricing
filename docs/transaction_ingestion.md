@@ -111,7 +111,6 @@ This aggregation level supports comparisons of regional performance over time.
 Transactions are grouped by date, region, and product to provide a more detailed view of product performance within each region.
 
 ### 5.3 Weekly Regional Aggregation
-
 **Aggregation grain:** One row per week and region.
 
 Transactions are grouped into weekly periods and regional groups to support the analysis of broader regional trends over time.
