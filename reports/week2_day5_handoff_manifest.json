@@ -1,0 +1,122 @@
+{
+  "project": "Causal Inference & Synthetic Control Engine for Algorithmic Pricing",
+  "week": 2,
+  "day": 5,
+  "owner": "Sandeep Pal",
+  "member": 2,
+  "branch": "feature/competitor-pricing",
+  "handoff_status": "READY",
+  "inputs": {
+    "panel": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day4_pricing_feature_panel.csv",
+    "market_context": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\market_context.csv",
+    "treatment_calendar": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\treatment_calendar.csv"
+  },
+  "panel_rows_before_enrichment": 11660,
+  "panel_rows_after_enrichment": 11660,
+  "panel_columns_after_enrichment": 68,
+  "date_min": "2026-01-01",
+  "date_max": "2026-08-31",
+  "panel_key": [
+    "analysis_date",
+    "region_id",
+    "product_id"
+  ],
+  "outcome_column": "total_revenue",
+  "own_price_column": "average_selling_price",
+  "competitor_feature_columns": [
+    "competitor_price_mean",
+    "competitor_price_median",
+    "competitor_price_min",
+    "competitor_price_max",
+    "competitor_price_std",
+    "competitor_price_record_count",
+    "competitor_discount_mean",
+    "competitor_discount_max",
+    "competitor_promo_share",
+    "competitor_price_change_pct",
+    "price_gap_vs_competitor",
+    "price_ratio_vs_competitor",
+    "relative_price_index"
+  ],
+  "context_match_pct": 100.0,
+  "treatment_calendar_match_pct": 100.0,
+  "duplicate_panel_key_combinations": 0,
+  "invalid_panel_key_rows": 0,
+  "context_value_conflicts": {},
+  "calendar_value_conflicts": {},
+  "global_treatment_start": "2026-07-01",
+  "global_treatment_end": "2026-08-31",
+  "validation": [
+    {
+      "check": "panel_row_count_preserved",
+      "status": "PASS",
+      "value": "11660 -> 11660",
+      "details": "Context and calendar joins must not increase or decrease panel rows."
+    },
+    {
+      "check": "panel_keys_valid",
+      "status": "PASS",
+      "value": "invalid dates=0; missing regions=0; missing products=0",
+      "details": "Each row needs a valid date, region ID and product ID."
+    },
+    {
+      "check": "unique_date_region_product_key",
+      "status": "PASS",
+      "value": 0,
+      "details": "Duplicate-key combinations are listed in C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_duplicate_panel_keys.csv."
+    },
+    {
+      "check": "market_context_coverage_at_least_95_pct",
+      "status": "PASS",
+      "value": 100.0,
+      "details": "Unmatched rows are listed in C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_unmatched_context_rows.csv."
+    },
+    {
+      "check": "treatment_calendar_coverage_at_least_99_pct",
+      "status": "PASS",
+      "value": 100.0,
+      "details": "Unmatched region IDs are listed in C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_unmatched_treatment_regions.csv."
+    },
+    {
+      "check": "outcome_column_present",
+      "status": "PASS",
+      "value": "total_revenue",
+      "details": "Expected an outcome such as total_revenue or revenue."
+    },
+    {
+      "check": "competitor_pricing_features_present",
+      "status": "PASS",
+      "value": "competitor_price_mean; competitor_price_median; competitor_price_min; competitor_price_max; competitor_price_std; competitor_price_record_count; competitor_discount_mean; competitor_discount_max; competitor_promo_share; competitor_price_change_pct; price_gap_vs_competitor; price_ratio_vs_competitor; relative_price_index",
+      "details": "Prefer the Day-4 integrated panel so competitor pricing features are retained."
+    },
+    {
+      "check": "invalid_market_context_key_rows",
+      "status": "PASS",
+      "value": 0,
+      "details": "Invalid date/region keys were excluded from context before joining."
+    },
+    {
+      "check": "existing_panel_vs_context_value_conflicts",
+      "status": "PASS",
+      "value": 0,
+      "details": "Conflicting fields and row counts: none. Existing panel values were kept where non-null."
+    },
+    {
+      "check": "existing_panel_vs_calendar_value_conflicts",
+      "status": "PASS",
+      "value": 0,
+      "details": "Conflicting fields and row counts: none. Calendar values take precedence; original values are backed up when conflicts are found."
+    }
+  ],
+  "outputs": {
+    "final_panel": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_final_modeling_panel.csv",
+    "validation": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\reports\\week2_day5_final_panel_validation.csv",
+    "coverage": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\reports\\week2_day5_panel_coverage.csv",
+    "profile": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\reports\\week2_day5_final_panel_profile.csv",
+    "duplicate_keys": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_duplicate_panel_keys.csv",
+    "invalid_keys": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_invalid_panel_keys.csv",
+    "unmatched_context": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_unmatched_context_rows.csv",
+    "unmatched_treatment_regions": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week2_day5_unmatched_treatment_regions.csv",
+    "handoff_report": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\reports\\week2_day5_final_panel_handoff.md"
+  }
+}

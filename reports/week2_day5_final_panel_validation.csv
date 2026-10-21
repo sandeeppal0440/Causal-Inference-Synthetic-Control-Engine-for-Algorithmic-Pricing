@@ -1,0 +1,11 @@
+﻿check,status,value,details
+panel_row_count_preserved,PASS,11660 -> 11660,Context and calendar joins must not increase or decrease panel rows.
+panel_keys_valid,PASS,invalid dates=0; missing regions=0; missing products=0,"Each row needs a valid date, region ID and product ID."
+unique_date_region_product_key,PASS,0,Duplicate-key combinations are listed in C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week2_day5_duplicate_panel_keys.csv.
+market_context_coverage_at_least_95_pct,PASS,100.0,Unmatched rows are listed in C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week2_day5_unmatched_context_rows.csv.
+treatment_calendar_coverage_at_least_99_pct,PASS,100.0,Unmatched region IDs are listed in C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week2_day5_unmatched_treatment_regions.csv.
+outcome_column_present,PASS,total_revenue,Expected an outcome such as total_revenue or revenue.
+competitor_pricing_features_present,PASS,competitor_price_mean; competitor_price_median; competitor_price_min; competitor_price_max; competitor_price_std; competitor_price_record_count; competitor_discount_mean; competitor_discount_max; competitor_promo_share; competitor_price_change_pct; price_gap_vs_competitor; price_ratio_vs_competitor; relative_price_index,Prefer the Day-4 integrated panel so competitor pricing features are retained.
+invalid_market_context_key_rows,PASS,0,Invalid date/region keys were excluded from context before joining.
+existing_panel_vs_context_value_conflicts,PASS,0,Conflicting fields and row counts: none. Existing panel values were kept where non-null.
+existing_panel_vs_calendar_value_conflicts,PASS,0,Conflicting fields and row counts: none. Calendar values take precedence; original values are backed up when conflicts are found.
