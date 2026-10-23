@@ -1,0 +1,3 @@
+﻿dataset_role,file,stage,rows,columns,date_column,date_min,date_max
+modeling_panel,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week2_day5_final_modeling_panel.csv,Week 2 Day 5 final panel,11660,68,transaction_date,2026-01-01,2026-08-31
+competitor_pricing_source,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\competitor_pricing.csv,raw pricing source,23348,13,quote_date,2026-01-01,2026-08-31

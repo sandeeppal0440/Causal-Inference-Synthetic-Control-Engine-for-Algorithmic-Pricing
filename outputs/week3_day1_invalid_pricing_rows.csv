@@ -1,0 +1,37 @@
+﻿quote_id,quote_date,hour_bucket,region_id,region_name,product_id,product_name,competitor_id,competitor_price,competitor_discount_pct,competitor_stock_status,competitor_promo_flag,scrape_source,audit_issue
+Q0000108,2026-01-02,13:00,R01,North Metro,P006,Premium Gadget,C02,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0000794,2026-01-09,13:00,R03,East Metro,P001,Everyday Essentials,C02,,0,In Stock,1,API,missing/non-numeric price
+Q0001798,2026-01-19,09:00,R06,Coastal,P005,Fitness Bundle,C02,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0003112,2026-02-02,18:00,R04,West Metro,P002,Home Care Pack,C02,,0,In Stock,0,API,missing/non-numeric price
+Q0003873,2026-02-10,18:00,R03,East Metro,P005,Fitness Bundle,C01,,5,In Stock,1,Partner Feed,missing/non-numeric price
+Q0005162,2026-02-23,18:00,R07,Hill,P001,Everyday Essentials,C02,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0006349,2026-03-08,21:00,R02,South Metro,P001,Everyday Essentials,C01,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0006686,2026-03-11,18:00,R06,Coastal,P001,Everyday Essentials,C02,,0,In Stock,0,API,missing/non-numeric price
+Q0006701,2026-03-11,21:00,R07,Hill,P003,Beauty Combo,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0006793,2026-03-12,13:00,R07,Hill,P001,Everyday Essentials,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0008911,2026-04-03,21:00,R07,Hill,P004,Smart Accessory,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0009643,2026-04-11,18:00,R04,West Metro,P004,Smart Accessory,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0010514,2026-04-20,21:00,R05,Central,P001,Everyday Essentials,C02,,0,In Stock,0,API,missing/non-numeric price
+Q0011624,2026-05-02,21:00,R01,North Metro,P004,Smart Accessory,C02,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0012697,2026-05-13,18:00,R03,East Metro,P001,Everyday Essentials,C01,,0,In Stock,0,API,missing/non-numeric price
+Q0012881,2026-05-15,09:00,R02,South Metro,P003,Beauty Combo,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0013592,2026-05-22,13:00,R05,Central,P004,Smart Accessory,C02,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0014124,2026-05-28,13:00,R01,North Metro,P006,Premium Gadget,C02,,0,In Stock,0,API,missing/non-numeric price
+Q0014237,2026-05-29,13:00,R03,East Metro,P003,Beauty Combo,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0014302,2026-05-29,13:00,R08,Lakeside,P005,Fitness Bundle,C02,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0014780,2026-06-03,09:00,R08,Lakeside,P004,Smart Accessory,C02,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0015767,2026-06-14,18:00,R02,South Metro,P006,Premium Gadget,C01,,0,In Stock,0,API,missing/non-numeric price
+Q0015787,2026-06-14,09:00,R04,West Metro,P004,Smart Accessory,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0016866,2026-06-25,13:00,R06,Coastal,P003,Beauty Combo,C02,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0016887,2026-06-25,18:00,R08,Lakeside,P002,Home Care Pack,C01,,0,In Stock,0,API,missing/non-numeric price
+Q0017727,2026-07-04,18:00,R06,Coastal,P002,Home Care Pack,C01,,0,In Stock,0,Web Scrape,missing/non-numeric price
+Q0019015,2026-07-18,18:00,R01,North Metro,P004,Smart Accessory,C01,,0,In Stock,1,Web Scrape,missing/non-numeric price
+Q0019556,2026-07-23,18:00,R06,Coastal,P004,Smart Accessory,C02,,0,In Stock,1,Web Scrape,missing/non-numeric price
+Q0020268,2026-07-31,09:00,R01,North Metro,P006,Premium Gadget,C02,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0020539,2026-08-02,13:00,R08,Lakeside,P004,Smart Accessory,C01,,0,In Stock,0,API,missing/non-numeric price
+Q0020559,2026-08-03,13:00,R02,South Metro,P002,Home Care Pack,C01,,0,In Stock,1,Web Scrape,missing/non-numeric price
+Q0020822,2026-08-05,21:00,R08,Lakeside,P001,Everyday Essentials,C02,,0,Out of Stock,0,Web Scrape,missing/non-numeric price
+Q0021642,2026-08-14,21:00,R04,West Metro,P003,Beauty Combo,C02,,0,In Stock,0,API,missing/non-numeric price
+Q0022548,2026-08-23,09:00,R07,Hill,P006,Premium Gadget,C02,,0,In Stock,0,Partner Feed,missing/non-numeric price
+Q0023265,2026-08-31,18:00,R03,East Metro,P005,Fitness Bundle,C01,,0,In Stock,1,Web Scrape,missing/non-numeric price
+Q0014302,2026-05-29,13:00,R08,Lakeside,P005,Fitness Bundle,C02,,0,In Stock,0,Web Scrape,missing/non-numeric price
