@@ -1,0 +1,9 @@
+region_id,region_name,group,treatment_start_date,treatment_end_date,treatment_name,treatment_intensity
+R01,North Metro,Treated,2026-07-01,2026-08-31,Adaptive Dynamic Pricing v1,0.08
+R02,South Metro,Control candidate,,,Existing pricing policy,0.0
+R03,East Metro,Control candidate,,,Existing pricing policy,0.0
+R04,West Metro,Treated,2026-07-01,2026-08-31,Adaptive Dynamic Pricing v1,0.06
+R05,Central,Control candidate,,,Existing pricing policy,0.0
+R06,Coastal,Control candidate,,,Existing pricing policy,0.0
+R07,Hill,Control candidate,,,Existing pricing policy,0.0
+R08,Lakeside,Control candidate,,,Existing pricing policy,0.0
