@@ -1,0 +1,8 @@
+﻿feature,non_missing_count,missing_count,missing_pct,minimum,maximum,mean,std_dev
+competitor_price_mean,0,11660,100.0,,,,
+own_selling_price,11660,0,0.0,28.19,195.23,91.15559519725558,46.96643208182549
+price_gap,0,11660,100.0,,,,
+price_ratio,0,11660,100.0,,,,
+relative_price_index,0,11660,100.0,,,,
+competitor_discount_mean,0,11660,100.0,,,,
+competitor_promotion_share,0,11660,100.0,,,,
