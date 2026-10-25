@@ -1,0 +1,7 @@
+﻿product_id,row_count,price_index_n,price_index_mean,price_index_median,price_gap_mean,price_gap_median,discount_mean,promotion_mean,promotion_signal_n,promotion_present_pct_of_rows,competitor_price_coverage_pct,own_price_coverage_pct,price_comparison_ready_pct,discount_coverage_pct,competitor_count_mean,below_competitor_index_pct,near_parity_index_pct,above_competitor_index_pct
+P001,1944,0,,,,,,,0,0.0,0.0,100.0,0.0,0.0,,0.0,0.0,0.0
+P002,1944,0,,,,,,,0,0.0,0.0,100.0,0.0,0.0,,0.0,0.0,0.0
+P003,1944,0,,,,,,,0,0.0,0.0,100.0,0.0,0.0,,0.0,0.0,0.0
+P004,1943,0,,,,,,,0,0.0,0.0,100.0,0.0,0.0,,0.0,0.0,0.0
+P006,1943,0,,,,,,,0,0.0,0.0,100.0,0.0,0.0,,0.0,0.0,0.0
+P005,1942,0,,,,,,,0,0.0,0.0,100.0,0.0,0.0,,0.0,0.0,0.0
