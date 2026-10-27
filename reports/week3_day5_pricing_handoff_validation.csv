@@ -1,0 +1,23 @@
+﻿check,status,value
+analysis_panel_source,INFO,outputs/week3_day4_pricing_robustness_panel.csv
+competitor_pricing_source,INFO,competitor_pricing.csv
+pricing_source_mode,INFO,raw daily quote aggregation
+analysis_sample_rows,INFO,11660
+row_count_preserved_after_pricing_join,PASS,input=11660; output=11660
+rows_missing_date_region_product_key,PASS,0
+duplicate_panel_rows_at_date_region_product_grain,PASS,0
+competitor_price_coverage_pct,INFO,100.0
+own_price_column_detected,PASS,own_selling_price
+competitor_prices_are_positive_or_missing,PASS,0
+imputation_applied,PASS,No. Missing competitor prices are preserved and reason-coded.
+source_price_units_verified,WARN,Manual confirmation required for currency/units and comparability across regions.
+treatment_phase_available,PASS,period
+outcome_column_detected,INFO,total_revenue
+raw_quote_rows_before_deduplication,INFO,23348
+raw_quote_rows_after_deduplication,INFO,23328
+duplicate_quote_ids_removed,WARN,20
+exact_duplicate_rows_removed,PASS,0
+raw_quote_rows_with_invalid_keys,PASS,0
+raw_quote_rows_with_missing_or_unparseable_prices,WARN,35
+raw_quote_rows_with_unparseable_nonmissing_prices,PASS,0
+raw_quote_rows_with_nonpositive_prices,PASS,0
