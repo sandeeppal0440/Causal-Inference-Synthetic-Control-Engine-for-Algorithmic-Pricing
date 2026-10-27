@@ -1,0 +1,7 @@
+﻿product_id,product_name,sample_rows,rows_with_valid_competitor_price,competitor_price_coverage_pct,rows_missing_competitor_price,rows_with_no_quote_match,rows_with_quotes_but_no_valid_price,own_price_coverage_pct,price_gap_coverage_pct,promotion_signal_coverage_pct,discount_signal_coverage_pct,median_relative_price_index
+P001,Everyday Essentials,1944,1944,100.0,0,0,0,100.0,100.0,100.0,100.0,99.4022
+P002,Home Care Pack,1944,1944,100.0,0,0,0,100.0,100.0,100.0,100.0,99.5029
+P003,Beauty Combo,1944,1944,100.0,0,0,0,100.0,100.0,100.0,100.0,99.6641
+P004,Smart Accessory,1943,1943,100.0,0,0,0,100.0,100.0,100.0,100.0,99.8193
+P005,Fitness Bundle,1942,1942,100.0,0,0,0,100.0,100.0,100.0,100.0,99.7705
+P006,Premium Gadget,1943,1943,100.0,0,0,0,100.0,100.0,100.0,100.0,99.7721

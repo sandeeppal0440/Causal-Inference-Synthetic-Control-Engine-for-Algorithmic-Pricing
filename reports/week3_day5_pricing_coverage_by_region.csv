@@ -1,0 +1,9 @@
+﻿region_id,region_name,sample_rows,rows_with_valid_competitor_price,competitor_price_coverage_pct,rows_missing_competitor_price,rows_with_no_quote_match,rows_with_quotes_but_no_valid_price,own_price_coverage_pct,price_gap_coverage_pct,promotion_signal_coverage_pct,discount_signal_coverage_pct,median_relative_price_index
+R01,North Metro,1458,1458,100.0,0,0,0,100.0,100.0,100.0,100.0,99.2079
+R02,South Metro,1458,1458,100.0,0,0,0,100.0,100.0,100.0,100.0,99.3849
+R03,East Metro,1458,1458,100.0,0,0,0,100.0,100.0,100.0,100.0,99.5802
+R04,West Metro,1458,1458,100.0,0,0,0,100.0,100.0,100.0,100.0,99.4413
+R05,Central,1458,1458,100.0,0,0,0,100.0,100.0,100.0,100.0,99.6041
+R06,Coastal,1456,1456,100.0,0,0,0,100.0,100.0,100.0,100.0,99.8406
+R07,Hill,1458,1458,100.0,0,0,0,100.0,100.0,100.0,100.0,100.1634
+R08,Lakeside,1456,1456,100.0,0,0,0,100.0,100.0,100.0,100.0,100.1373

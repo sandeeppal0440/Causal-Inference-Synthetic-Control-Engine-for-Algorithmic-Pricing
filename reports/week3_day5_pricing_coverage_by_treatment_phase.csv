@@ -1,0 +1,2 @@
+﻿period,sample_rows,rows_with_valid_competitor_price,competitor_price_coverage_pct,rows_missing_competitor_price,rows_with_no_quote_match,rows_with_quotes_but_no_valid_price,own_price_coverage_pct,price_gap_coverage_pct,promotion_signal_coverage_pct,discount_signal_coverage_pct,median_relative_price_index
+UNASSIGNED,11660,11660,100.0,0,0,0,100.0,100.0,100.0,100.0,99.6505
