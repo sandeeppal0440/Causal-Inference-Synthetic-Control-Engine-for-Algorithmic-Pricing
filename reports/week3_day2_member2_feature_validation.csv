@@ -1,0 +1,13 @@
+﻿check,status,value,details
+Input panel loaded,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week2_day5_final_modeling_panel.csv,"11,660 rows loaded."
+Competitor price field detected,PASS,competitor_price_mean,Values were parsed as numeric; zero/negative values were set missing.
+Output row count preserved,PASS,"11,660 / 11,660",No join was performed; the pipeline should preserve the panel row count.
+Invalid non-positive competitor prices,PASS,0,These values were excluded from standardized competitor_price_mean.
+Missing competitor prices,WARN,"11,660 (100.00%)",Review join keys and upstream market/date/product coverage; no imputation was applied.
+Own selling price field,PASS,average_selling_price,"Required to independently recompute price gap, ratio and index."
+Missing own selling prices,PASS,0 (0.00%),Gap/ratio/index are unavailable where own or competitor price is missing.
+Rows with price comparison ready,WARN,0 (0.00%),Both own selling price and valid competitor mean price are present.
+Promotion signal field,PASS,competitor_promo_share,Converted recognized promotion flags/shares to a 0–1 scale.
+Invalid promotion signal values,PASS,0,"Out-of-range values were set missing; valid standardized values are in [0, 1]."
+Competitor discount field,PASS,competitor_discount_mean,Discount values were parsed but units were preserved because percentage units were not explicit. Verify units before comparing markets.
+Duplicate candidate panel keys,PASS,0,"Duplicate rows counted using: analysis_date, region_id, product_id"

@@ -1,0 +1,13 @@
+metric,value
+total_rows,11660.0
+unique_regions,8.0
+unique_products,6.0
+average_our_price,91.16
+average_competitor_price,92.04
+average_price_gap,-0.89
+average_price_gap_pct,-0.95
+average_relative_price_index,99.05
+below_market_rows,3120.0
+at_market_rows,6959.0
+above_market_rows,1581.0
+duplicate_keys,0.0

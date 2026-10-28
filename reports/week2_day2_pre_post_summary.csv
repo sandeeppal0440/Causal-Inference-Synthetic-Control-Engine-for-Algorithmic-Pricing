@@ -1,0 +1,5 @@
+period,row_count,unique_markets,unique_dates,non_missing_outcome_rows,mean_outcome
+PRE,0,0,0,0,
+POST,0,0,0,0,
+UNASSIGNED,11660,48,243,11660,269.0787675814751
+UNKNOWN,0,0,0,0,

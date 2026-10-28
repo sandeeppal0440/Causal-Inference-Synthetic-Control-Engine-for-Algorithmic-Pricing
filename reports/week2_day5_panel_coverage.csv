@@ -1,0 +1,5 @@
+﻿treatment_group,analysis_period,row_count,unique_dates,unique_regions,unique_products,treated_region_rows,treatment_active_rows,outcome_sum,outcome_mean
+Control candidate,pre-treatment,6512,181,6,6,0,0,1665643.31,255.7806065724816
+Control candidate,treatment-period,2232,62,6,6,0,0,543439.79,243.47660842293908
+Treated,pre-treatment,2172,181,2,6,2172,0,702280.57,323.33359576427256
+Treated,treatment-period,744,62,2,6,744,744,226094.76,303.8908064516129

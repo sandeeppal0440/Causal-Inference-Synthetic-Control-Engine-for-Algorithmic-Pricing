@@ -1,0 +1,16 @@
+﻿feature,non_missing_count,missing_count,minimum,maximum,mean
+competitor_price_mean,0,11660,,,
+competitor_price_median,0,11660,,,
+competitor_price_min,0,11660,,,
+competitor_price_max,0,11660,,,
+competitor_price_std,0,11660,,,
+competitor_price_record_count,11660,0,0.0,0.0,0.0
+competitor_unique_count,0,11660,,,
+competitor_discount_mean,0,11660,,,
+competitor_discount_max,0,11660,,,
+competitor_promo_share,0,11660,,,
+competitor_stock_available_share,0,11660,,,
+competitor_price_change_pct,0,11660,,,
+price_gap_vs_competitor,0,11660,,,
+price_ratio_vs_competitor,0,11660,,,
+relative_price_index,0,11660,,,

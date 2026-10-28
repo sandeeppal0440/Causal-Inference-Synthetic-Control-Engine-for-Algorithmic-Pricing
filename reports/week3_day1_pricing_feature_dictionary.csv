@@ -1,0 +1,16 @@
+﻿canonical_feature,panel_column_found,presence_status,definition,unit_or_scale_note,non_missing_pct,observed_min,observed_median,observed_max
+competitor_price_mean,competitor_price_mean,PRESENT,Mean valid competitor quote price at the panel grain.,Same numeric scale as source; currency/unit is not specified.,0.0,,,
+competitor_price_median,competitor_price_median,PRESENT,Median valid competitor quote price.,Same numeric scale as source; currency/unit is not specified.,0.0,,,
+competitor_price_min,competitor_price_min,PRESENT,Minimum valid competitor quote price.,Same numeric scale as source; currency/unit is not specified.,0.0,,,
+competitor_price_max,competitor_price_max,PRESENT,Maximum valid competitor quote price.,Same numeric scale as source; currency/unit is not specified.,0.0,,,
+competitor_price_std,competitor_price_std,PRESENT,Standard deviation of competitor quote prices.,Same numeric scale as source.,0.0,,,
+competitor_price_record_count,competitor_price_record_count,PRESENT,Number of valid competitor quotes in the aggregate.,Count.,100.0,0.0,0.0,0.0
+competitor_unique_count,competitor_unique_count,PRESENT,Number of distinct competitors contributing quotes.,Count.,0.0,,,
+competitor_discount_mean,competitor_discount_mean,PRESENT,Mean competitor discount.,Confirm whether the source scale is 0–100 or 0–1.,0.0,,,
+competitor_discount_max,competitor_discount_max,PRESENT,Maximum competitor discount.,Confirm the source percentage scale.,0.0,,,
+competitor_promo_share,competitor_promo_share,PRESENT,Share of competitor quotes marked as promotional.,Usually a proportion from 0 to 1; verify implementation.,0.0,,,
+competitor_stock_available_share,competitor_stock_available_share,PRESENT,Share of competitor quotes marked as available/in stock.,Usually a proportion from 0 to 1; verify implementation.,0.0,,,
+competitor_price_change_pct,competitor_price_change_pct,PRESENT,Percentage change versus the previous competitor-price observation.,Percentage; check that no future observations are used.,0.0,,,
+price_gap_vs_competitor,price_gap_vs_competitor,PRESENT,Own selling price minus mean competitor price.,"Same price scale as source, if implemented with this formula.",0.0,,,
+price_ratio_vs_competitor,price_ratio_vs_competitor,PRESENT,Own selling price divided by mean competitor price.,Unitless ratio.,0.0,,,
+relative_price_index,relative_price_index,PRESENT,100 times own selling price divided by mean competitor price.,Index; 100 means equal prices if implemented with this formula.,0.0,,,

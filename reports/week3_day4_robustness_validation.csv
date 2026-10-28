@@ -1,0 +1,27 @@
+﻿check,status,value
+analysis_panel_source,INFO,outputs/week3_day3_pricing_heterogeneity_panel.csv
+competitor_pricing_source,INFO,competitor_pricing.csv
+pricing_source_mode,INFO,raw_competitor_quotes
+analysis_panel_rows,INFO,11660
+panel_rows_missing_date_region_or_product_key,PASS,0
+unique_valid_panel_keys,INFO,11660
+duplicate_panel_rows_at_same_date_region_product,PASS,0
+competitor_pricing_source_rows,INFO,23348
+pricing_rows_with_invalid_keys,PASS,0
+nonpositive_competitor_prices_excluded,PASS,0
+unparseable_nonmissing_competitor_prices,PASS,0
+same_day_price_coverage_pct,INFO,100.0
+scenario_values_that_are_zero_or_negative,PASS,0
+rolling_windows_use_current_and_past_only,PASS,Trailing 3-day and 7-day windows; no future quote rows used.
+carry_forward_age_limit_days,PASS,No carry-forward fills were needed.
+historical_median_lookback,PASS,28-day lookback; current date excluded (closed='left').
+own_price_column_detected,PASS,own_selling_price
+coverage_same_day_mean__carry_forward_3d,INFO,coverage=100.0%; imputed=0 rows
+coverage_same_day_mean__historical_median_28d,INFO,coverage=100.0%; imputed=0 rows
+coverage_same_day_mean__observed_only,INFO,coverage=100.0%; imputed=0 rows
+coverage_trailing_3d_mean__carry_forward_3d,INFO,coverage=100.0%; imputed=0 rows
+coverage_trailing_3d_mean__historical_median_28d,INFO,coverage=100.0%; imputed=0 rows
+coverage_trailing_3d_mean__observed_only,INFO,coverage=100.0%; imputed=0 rows
+coverage_trailing_7d_mean__carry_forward_3d,INFO,coverage=100.0%; imputed=0 rows
+coverage_trailing_7d_mean__historical_median_28d,INFO,coverage=100.0%; imputed=0 rows
+coverage_trailing_7d_mean__observed_only,INFO,coverage=100.0%; imputed=0 rows

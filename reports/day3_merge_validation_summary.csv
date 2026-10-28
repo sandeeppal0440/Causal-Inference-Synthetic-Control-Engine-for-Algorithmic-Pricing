@@ -1,0 +1,15 @@
+metric,value
+regional_input_rows,11660.0
+competitor_input_rows,11664.0
+merged_output_rows,11660.0
+regional_unique_dates,243.0
+competitor_unique_dates,243.0
+regional_unique_regions,8.0
+competitor_unique_regions,8.0
+regional_unique_products,6.0
+competitor_unique_products,6.0
+matched_rows,11660.0
+regional_without_competitor,0.0
+competitor_without_transactions,4.0
+merge_match_rate_pct,100.0
+duplicate_final_keys,0.0

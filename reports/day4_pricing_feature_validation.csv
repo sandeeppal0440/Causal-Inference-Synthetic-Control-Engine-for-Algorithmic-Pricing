@@ -1,0 +1,12 @@
+metric,value
+total_rows,11660
+valid_pricing_feature_rows,11660
+invalid_or_unavailable_rows,0
+missing_price_gap_rows,0
+infinite_price_ratio_rows,0
+duplicate_market_keys,0
+below_market_rows,3120
+at_market_rows,6959
+above_market_rows,1581
+competitor_promo_pressure_rows,2620
+competitor_stock_pressure_rows,659

@@ -1,0 +1,13 @@
+﻿feature,definition,source,units
+day5_competitor_price_mean,Mean of valid positive competitor quote prices for the matching date-region-product key; no imputation.,Raw competitor pricing when available; otherwise selected panel feature.,Source price units; verify currency/units across markets.
+day5_competitor_price_median,Median of valid positive competitor quote prices for the matching key.,Raw competitor pricing when available; otherwise same as selected panel price feature.,Source price units.
+day5_competitor_quote_count,Number of quote rows available for the matching key after quote-ID/exact-row deduplication when raw quotes are available.,Raw competitor pricing or existing panel count when available.,Count.
+day5_valid_competitor_price_count,"Count of positive, parseable competitor prices among matched quotes.",Raw competitor pricing or existing panel count when available.,Count.
+day5_unique_competitor_count,"Number of distinct competitor IDs among matched quotes, when competitor ID exists.",Raw competitor pricing or existing panel count when available.,Count.
+day5_competitor_discount_mean_source_units,Mean competitor discount value; the script does not silently convert percentage units.,Competitor discount field when available.,Original source units; verify whether fraction or percentage.
+day5_competitor_promotion_share,Mean interpretable 0/1 competitor promotion flag among matched quotes.,Competitor promotion field when available.,Share from 0 to 1.
+day5_price_gap_own_minus_competitor,Own selling price minus observed competitor-price mean.,Computed only when both prices are available.,Source price units.
+day5_price_ratio_own_to_competitor,Own selling price divided by observed competitor-price mean.,Computed only when both prices are positive and available.,Ratio.
+day5_relative_price_index,100 times own-to-competitor price ratio; 100 means parity under consistent units.,Computed only when both prices are positive and available.,Index points; verify price units.
+day5_pricing_coverage_status,Reason-coded availability state for the competitor-price feature.,Computed from key and quote/price match results.,Categorical.
+day5_missing_pricing_reason,Human-readable reason when the competitor price is unavailable.,Computed from coverage status.,Text.
