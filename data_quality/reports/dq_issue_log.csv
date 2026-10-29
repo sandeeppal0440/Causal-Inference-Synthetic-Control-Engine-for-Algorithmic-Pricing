@@ -1,0 +1,8 @@
+dataset,issue,count,severity,recommended_handling
+regional_transactions,Duplicate rows,18,Medium,"Remove exact duplicate rows, keep the first copy"
+regional_transactions,Missing selling_price,25,High,Exclude from price analysis (cannot recover the price reliably)
+regional_transactions,Units zero or negative,20,High,Exclude; revenue does not match units on these rows
+regional_transactions,Missing region_name,15,Low,Fill from region_id
+competitor_pricing,Duplicate rows,20,Medium,"Remove exact duplicate rows, keep the first copy"
+competitor_pricing,Missing competitor_price,36,High,"Exclude, or impute from same region/product/day average"
+merged_dataset,Competitor day-region-product keys with no transactions,4,Low,Expected: left join drops them
