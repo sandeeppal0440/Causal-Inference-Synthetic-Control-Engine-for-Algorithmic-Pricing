@@ -1,0 +1,15 @@
+check,value,status,note
+regional_rows,11660,INFO,
+competitor_rows,11664,INFO,
+merged_rows,11660,INFO,
+merged_rows_equal_regional_rows,True,PASS,A left join must not add or lose transaction rows
+duplicate_keys_after_merge,0,PASS,Each date + region + product should appear once
+missing_competitor_avg_price,0,PASS,0.0% of merged rows
+merge_status_counts,{'both': 11660},INFO,
+regional_keys_without_competitor,0,PASS,
+competitor_keys_without_transactions,4,WARN,Competitor quotes with no matching transactions are dropped by the join
+invalid_dates_in_merged,0,PASS,
+date_range,2026-01-01 to 2026-08-31,INFO,
+regions_not_in_source,0,PASS,
+products_not_in_source,0,PASS,
+non_positive_competitor_price,0,PASS,
