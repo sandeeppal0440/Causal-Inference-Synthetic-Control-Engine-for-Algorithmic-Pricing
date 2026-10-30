@@ -1,0 +1,13 @@
+field,type,purpose,requirement,source,available,source_column,observed_own_price_min,observed_own_price_max,observed_competitor_price_min,observed_competitor_price_max
+scenario_id,string,Unique scenario name or ID,Required,User/application input,Application input,,,,,
+product_id,string,Selected product or SKU,Required,Historical panel,product_id,product_id,,,,
+region,string,Selected market or region,Required,Historical panel,,,,,,
+scenario_date_or_period,date/string,Date or period being evaluated,Required,Historical panel,transaction_date,transaction_date,,,,
+current_own_price,numeric,Observed own selling price,Required,Historical panel,,,,,,
+proposed_own_price,numeric,Price entered by the product manager,Required,User input,User input,,,,,
+competitor_benchmark_price,numeric,Comparable competitor reference price,Conditional,Competitor dataset or approved benchmark,competitor_price,competitor_price,,,28.6,204.37
+promotion_status,boolean/string,Promotion or discount context,Conditional,Historical panel or user input,,,,,,
+baseline_units,numeric,Observed units for descriptive context,Optional,Historical panel,,,,,,
+currency_code,string,Currency shared by all price fields,Required before comparison,Source field or approved project configuration,,,,,,
+price_unit,string,"Per item, per pack, per kg, etc.",Required before comparison,Team-approved metadata,Team confirmation required,,,,,
+scenario_notes,string,Scenario assumptions and explanation,Optional,User input,User input,,,,,

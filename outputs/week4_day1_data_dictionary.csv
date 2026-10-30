@@ -1,0 +1,30 @@
+dataset,column_name,business_concept,data_type,rows_profiled,missing_count,missing_percentage,distinct_values_in_sample,sample_values
+historical_panel,transaction_date,date,str,11660,0,0.0,243,2026-01-01 | 2026-01-01 | 2026-01-01
+historical_panel,region_id,unmapped,str,11660,0,0.0,8,R01 | R01 | R01
+historical_panel,product_id,product,str,11660,0,0.0,6,P001 | P002 | P003
+historical_panel,region_name,unmapped,str,11660,0,0.0,8,North Metro | North Metro | North Metro
+historical_panel,product_name,unmapped,str,11660,0,0.0,6,Everyday Essentials | Home Care Pack | Beauty Combo
+historical_panel,category,unmapped,str,11660,0,0.0,5,Essentials | Home | Beauty
+historical_panel,transaction_count,unmapped,int64,11660,0,0.0,6,4 | 4 | 3
+historical_panel,total_units,unmapped,int64,11660,0,0.0,13,8 | 5 | 3
+historical_panel,total_revenue,unmapped,float64,11660,0,0.0,10015,296.43 | 292.15 | 237.13
+historical_panel,average_revenue,unmapped,float64,11660,0,0.0,8511,74.11 | 73.04 | 79.04
+historical_panel,average_selling_price,unmapped,float64,11660,0,0.0,6074,36.75 | 58.56 | 79.04
+historical_panel,average_demand_index,unmapped,float64,11660,0,0.0,1610,1.2195 | 1.2195 | 1.2195
+historical_panel,treated_transaction_count,unmapped,int64,11660,0,0.0,6,0 | 0 | 0
+historical_panel,treated_revenue,unmapped,float64,11660,0,0.0,733,0.0 | 0.0 | 0.0
+historical_panel,control_revenue,unmapped,float64,11660,0,0.0,9437,296.43 | 292.15 | 237.13
+historical_panel,control_transaction_count,unmapped,int64,11660,0,0.0,7,4 | 4 | 3
+competitor_pricing,quote_id,unmapped,str,23348,0,0.0,23328,Q0000001 | Q0000002 | Q0000003
+competitor_pricing,quote_date,unmapped,str,23348,0,0.0,243,2026-01-01 | 2026-01-01 | 2026-01-01
+competitor_pricing,hour_bucket,unmapped,str,23348,0,0.0,4,09:00 | 21:00 | 18:00
+competitor_pricing,region_id,unmapped,str,23348,0,0.0,8,R01 | R01 | R01
+competitor_pricing,region_name,unmapped,str,23348,0,0.0,8,North Metro | North Metro | North Metro
+competitor_pricing,product_id,product,str,23348,0,0.0,6,P001 | P001 | P002
+competitor_pricing,product_name,unmapped,str,23348,0,0.0,6,Everyday Essentials | Everyday Essentials | Home Care Pack
+competitor_pricing,competitor_id,unmapped,str,23348,0,0.0,2,C01 | C02 | C01
+competitor_pricing,competitor_price,competitor_price,float64,23348,36,0.15,8815,36.92 | 37.7 | 59.73
+competitor_pricing,competitor_discount_pct,unmapped,int64,23348,0,0.0,3,0 | 0 | 0
+competitor_pricing,competitor_stock_status,unmapped,str,23348,0,0.0,3,In Stock | In Stock | Low Stock
+competitor_pricing,competitor_promo_flag,unmapped,int64,23348,0,0.0,2,0 | 0 | 0
+competitor_pricing,scrape_source,unmapped,str,23348,0,0.0,3,Web Scrape | Web Scrape | Partner Feed

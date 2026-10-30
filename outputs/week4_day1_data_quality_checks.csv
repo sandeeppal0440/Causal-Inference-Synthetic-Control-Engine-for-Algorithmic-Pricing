@@ -1,0 +1,20 @@
+dataset,check,status,detail
+historical_panel,Column mapping: date,PASS,Mapped to 'transaction_date'.
+historical_panel,Column mapping: product,PASS,Mapped to 'product_id'.
+historical_panel,Column mapping: region,REVIEW,No matching column found. Confirm the correct source field.
+historical_panel,Column mapping: own_price,REVIEW,No matching column found. Confirm the correct source field.
+historical_panel,Numeric check: own_price,NOT RUN,No mapped column.
+historical_panel,Numeric check: competitor_price,NOT RUN,No mapped column.
+historical_panel,Numeric check: revenue,NOT RUN,No mapped column.
+historical_panel,Numeric check: units,NOT RUN,No mapped column.
+historical_panel,Date parsing,PASS,Unparseable non-empty dates: 0.
+historical_panel,Duplicate product-region-date keys,NOT RUN,"Date, product and region mappings are all required."
+competitor_pricing,Column mapping: date,REVIEW,No matching column found. Confirm the correct source field.
+competitor_pricing,Column mapping: product,PASS,Mapped to 'product_id'.
+competitor_pricing,Column mapping: region,REVIEW,No matching column found. Confirm the correct source field.
+competitor_pricing,Column mapping: own_price,REVIEW,No matching column found. Confirm the correct source field.
+competitor_pricing,Numeric check: own_price,NOT RUN,No mapped column.
+competitor_pricing,Numeric check: competitor_price,PASS,Non-positive values: 0; non-numeric values: 0.
+competitor_pricing,Numeric check: revenue,NOT RUN,No mapped column.
+competitor_pricing,Numeric check: units,NOT RUN,No mapped column.
+competitor_pricing,Duplicate product-region-date keys,NOT RUN,"Date, product and region mappings are all required."

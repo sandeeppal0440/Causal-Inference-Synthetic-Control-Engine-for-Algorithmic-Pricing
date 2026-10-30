@@ -1,0 +1,31 @@
+{
+    "historical_panel": {
+        "file": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\regional_product_daily_aggregated_new.csv",
+        "mapping": {
+            "date": "transaction_date",
+            "product": "product_id",
+            "region": null,
+            "own_price": null,
+            "competitor_price": null,
+            "revenue": null,
+            "units": null,
+            "promotion": null,
+            "currency": null
+        }
+    },
+    "competitor_pricing": {
+        "file": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\competitor_pricing.csv",
+        "mapping": {
+            "date": null,
+            "product": "product_id",
+            "region": null,
+            "own_price": null,
+            "competitor_price": "competitor_price",
+            "revenue": null,
+            "units": null,
+            "promotion": null,
+            "currency": null
+        }
+    },
+    "note": "Automatic suggestions only. Review and approve all mappings before application integration."
+}

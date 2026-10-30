@@ -1,0 +1,3 @@
+dataset_role,file_path,rows_profiled,columns
+historical_panel,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\regional_product_daily_aggregated_new.csv,11660,16
+competitor_pricing,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\competitor_pricing.csv,23348,13
