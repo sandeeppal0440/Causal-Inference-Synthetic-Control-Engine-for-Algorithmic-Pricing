@@ -1,0 +1,27 @@
+{
+  "historical_panel": "regional_transactions.csv",
+  "competitor_file": "competitor_pricing.csv",
+  "panel_mapping": {
+    "date": "transaction_date",
+    "product": "product_id",
+    "region": null,
+    "own_price": "selling_price",
+    "competitor_price": null,
+    "revenue": "revenue",
+    "units": "units",
+    "promotion": "promotion_flag",
+    "currency": null
+  },
+  "competitor_mapping": {
+    "date": null,
+    "product": "product_id",
+    "region": null,
+    "own_price": null,
+    "competitor_price": "competitor_price",
+    "revenue": null,
+    "units": null,
+    "promotion": null,
+    "currency": null
+  },
+  "review_required": true
+}
