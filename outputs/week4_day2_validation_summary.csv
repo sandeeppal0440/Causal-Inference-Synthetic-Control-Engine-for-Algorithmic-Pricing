@@ -1,0 +1,7 @@
+﻿check,affected_rows,status,note
+rows in market context,1458,INFO,Output row count
+missing own price,0,REVIEW,Do not impute automatically
+non-positive own price,0,REVIEW,Investigate
+missing competitor benchmark,0,REVIEW,Check matching coverage
+non-positive competitor benchmark,0,REVIEW,Investigate
+duplicate output keys,0,REVIEW,Check aggregation grain

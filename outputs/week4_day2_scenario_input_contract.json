@@ -1,0 +1,24 @@
+{
+  "project": "Causal Inference & Synthetic Control Engine for Algorithmic Pricing",
+  "week": 4,
+  "day": 2,
+  "owner": "Sandeep Pal - Member 2",
+  "purpose": "Competitor-price context and validated inputs for interactive what-if pricing scenarios.",
+  "grain": [
+    "date",
+    "product"
+  ],
+  "definitions": {
+    "price_gap": "own_price - competitor_price_benchmark",
+    "price_gap_pct": "own_price / competitor_price_benchmark - 1 (decimal fraction)",
+    "price_ratio": "own_price / competitor_price_benchmark",
+    "price_index": "price_ratio * 100; 100 means parity"
+  },
+  "scenario_price": "Positive hypothetical own selling price entered by the app user.",
+  "default_guardrail": {
+    "absolute_change": 0.3,
+    "note": "Technical default only; Product Manager must approve commercial policy."
+  },
+  "missing_data_policy": "Do not impute missing own or competitor prices.",
+  "causal_boundary": "No ATE/CATE, counterfactual revenue, or revenue-uplift estimation."
+}
