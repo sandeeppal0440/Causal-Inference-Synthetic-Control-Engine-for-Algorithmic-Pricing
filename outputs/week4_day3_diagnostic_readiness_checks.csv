@@ -1,0 +1,9 @@
+﻿check,affected_rows,status,note
+context rows,1458,INFO,Rows in normalized Day 2 market context.
+missing date,0,REVIEW,Date is needed for time-series diagnostic plots.
+missing own price,0,REVIEW,Do not impute automatically.
+missing competitor benchmark,0,REVIEW,Review competitor feed coverage and matching keys.
+non-positive own price,0,REVIEW,Investigate source values.
+non-positive competitor benchmark,0,REVIEW,Investigate source values.
+unavailable price index,0,INFO,Usually caused by missing or non-positive benchmark prices.
+duplicate context keys,0,REVIEW,Review source grain before merging with trajectory data.
