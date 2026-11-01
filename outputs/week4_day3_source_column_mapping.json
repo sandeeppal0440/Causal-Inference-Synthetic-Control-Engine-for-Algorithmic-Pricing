@@ -1,0 +1,19 @@
+{
+  "day2_context_file": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week4_day2_market_pricing_context.csv",
+  "context_mapping": {
+    "date": "date",
+    "product": "product",
+    "region": null,
+    "own_price": "own_price",
+    "competitor_price": "competitor_price_benchmark",
+    "price_index": "price_index",
+    "price_gap_pct": "price_gap_pct",
+    "revenue": "revenue",
+    "units": "units",
+    "currency": null
+  },
+  "trajectory_file": null,
+  "trajectory_mapping": null,
+  "trajectory_join_keys": [],
+  "review_required": true
+}
