@@ -1,0 +1,24 @@
+{
+  "project": "Causal Inference & Synthetic Control Engine for Algorithmic Pricing",
+  "week": 4,
+  "day": 4,
+  "owner": "Sandeep Pal - Member 2",
+  "market_context_file": "C:\\Users\\sande\\OneDrive\\Desktop\\Project_1_Algorithmic_Pricing\\outputs\\week4_day2_market_pricing_context.csv",
+  "effects_file": null,
+  "market_context_mapping": {
+    "product": "product",
+    "region": null,
+    "own_price": "own_price",
+    "competitor_price": "competitor_price_benchmark",
+    "price_index": "price_index",
+    "price_gap": "price_gap",
+    "price_gap_pct": "price_gap_pct"
+  },
+  "effects_mapping": {},
+  "market_segment_keys": [
+    "product"
+  ],
+  "effects_segment_keys": [],
+  "shared_join_keys": [],
+  "review_note": "Verify mappings, grain, units, treatment, outcome, CI and sample support before interpretation."
+}

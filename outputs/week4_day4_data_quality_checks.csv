@@ -1,0 +1,9 @@
+﻿check,value,status,note
+Market context rows,1458,INFO,Input rows read.
+Market segments,6,INFO,Product/region summary rows.
+Missing own prices,0,REVIEW,No imputation performed.
+Non-positive own prices,0,REVIEW,Investigate source records.
+Missing competitor benchmarks,0,REVIEW,Check competitor coverage/matching.
+Non-positive competitor benchmarks,0,REVIEW,Do not use in price ratio/index.
+Effects input,NOT PROVIDED,INFO,"Without effects, output is descriptive only."
+Shared segment join keys,NONE,INFO,Overall effects are not broadcast to segments.
