@@ -1,0 +1,8 @@
+﻿input_key,path,exists,rows,columns,status
+context,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day2_market_pricing_context.csv,True,1458.0,15.0,READ
+day3_context,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day3_competitor_context_for_diagnostics.csv,True,1458.0,12.0,READ
+day3_summary,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day3_competitor_diagnostic_segment_summary.csv,True,6.0,9.0,READ
+day3_checks,outputs/week4_day3_competitor_diagnostic_readiness_checks.csv,False,,,NOT FOUND
+day4_summary,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day4_market_pricing_segment_summary.csv,True,6.0,11.0,READ
+day4_assessment,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day4_market_causal_strategy_assessment.csv,True,6.0,23.0,READ
+day4_checks,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day4_data_quality_checks.csv,True,8.0,4.0,READ

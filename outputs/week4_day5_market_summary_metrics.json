@@ -1,0 +1,13 @@
+{
+  "row_count": 1458,
+  "product_count": 6,
+  "region_count": 0,
+  "date_start": "2026-01-01",
+  "date_end": "2026-08-31",
+  "own_price_median": 81.420208,
+  "competitor_price_median": 81.715,
+  "price_index_median": 99.890868,
+  "price_gap_pct_median": -0.001091,
+  "missing_own_price_count": 0,
+  "missing_competitor_price_count": 0
+}

@@ -1,0 +1,18 @@
+﻿check,status,value,detail
+Input available: context,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day2_market_pricing_context.csv,Read successfully with 1458 rows and 15 columns.
+Input available: day3_context,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day3_competitor_context_for_diagnostics.csv,Read successfully with 1458 rows and 12 columns.
+Input available: day3_summary,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day3_competitor_diagnostic_segment_summary.csv,Read successfully with 6 rows and 9 columns.
+Input available: day3_checks,REVIEW,NOT FOUND,The expected file was not found. It may be pending from an earlier day.
+Input available: day4_summary,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day4_market_pricing_segment_summary.csv,Read successfully with 6 rows and 11 columns.
+Input available: day4_assessment,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day4_market_causal_strategy_assessment.csv,Read successfully with 6 rows and 23 columns.
+Input available: day4_checks,PASS,C:\Users\sande\OneDrive\Desktop\Project_1_Algorithmic_Pricing\outputs\week4_day4_data_quality_checks.csv,Read successfully with 8 rows and 4 columns.
+Day 2 field mapped: product,PASS,1458,Detected from source columns.
+Day 2 field mapped: region,REVIEW,0,Review the source column mapping.
+Day 2 field mapped: own_price,PASS,1458,Detected from source columns.
+Day 2 field mapped: competitor_price,PASS,1458,Detected from source columns.
+Missing own-price values,PASS,0,Missing prices are not imputed.
+Missing competitor-price values,PASS,0,Review competitor benchmark coverage.
+Non-positive own prices,PASS,0,Investigate zero or negative prices.
+Non-positive competitor prices,PASS,0,A positive benchmark is required for price ratios.
+Duplicate market keys,PASS,0,Duplicate rows are flagged only. No records were automatically removed.
+Day 4 unmatched causal rows,REVIEW,6,Review unmatched or not-mapped rows before making segment-level interpretations.
