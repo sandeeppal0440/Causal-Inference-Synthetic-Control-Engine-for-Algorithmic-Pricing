@@ -1,0 +1,28 @@
+treated = ["R01", "R04"]
+clean_controls = ["R07", "R08"]
+
+start = pd.Timestamp("2026-07-01")
+end = pd.Timestamp("2026-08-31")
+
+def get_period(d):
+    if d < start:
+        return "pre"
+    elif d <= end:
+        return "treatment"
+    return "post"
+
+def get_group(r):
+    if r in treated:
+        return "treated"
+    if r in clean_controls:
+        return "control_clean"
+    return "control_exposed"
+
+df["period"] = df["transaction_date"].apply(get_period)
+df["group"] = df["region_id"].apply(get_group)
+
+print(df.groupby(["period", "group"]).size())
+
+import os
+os.makedirs("../outputs", exist_ok=True)
+df.to_csv("../outputs/transactions_with_period_group.csv", index=False)
