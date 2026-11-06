@@ -42,10 +42,10 @@ and build pre-treatment baseline trajectories for synthetic control.
 5. Calculated pre vs treatment % change per group
 
 ## Key Findings
-- Pre-period gap (treated vs clean control): <GAP NUMBER>
-- Correlation (treated vs control_clean): <CORRELATION NUMBER>
-- % change in treatment period (treated): <TREATED %>
-- % change in treatment period (control_clean): <CONTROL %>
+- Pre-period gap (treated vs clean control): 587.62 (std 412.79)
+- Correlation (treated vs control_clean): 0.029 (daily), 0.145 (weekly); weak
+- % change in treatment period (treated): -6.06%
+- % change in treatment period (control_clean): -6.68%
 
 ## Outputs
 - outputs/transactions_with_period_group.csv
@@ -56,6 +56,10 @@ and build pre-treatment baseline trajectories for synthetic control.
 ## Limitations
 - Data ends on 2026-08-31, so there is no post-treatment period.
 - Parallel trends should be checked visually before modeling.
+- Daily and weekly correlation between treated and clean control is weak
+  (0.029 and 0.145), so parallel trends are not clearly established.
+  Treated and control groups fell by a similar amount (-6.06% vs -6.68%),
+  so no clear treatment effect is visible from this descriptive comparison.
 - Pre vs treatment % change is descriptive only, not a causal estimate.
   Causal effect will be estimated later by Member 5 (DoWhy).
 
