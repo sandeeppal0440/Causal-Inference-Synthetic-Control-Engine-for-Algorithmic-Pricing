@@ -1,0 +1,10 @@
+check,value,status,note
+row_count_matches_panel,11660 vs 11660,PASS,
+duplicate_keys,0,PASS,
+missing_values_in_matrix,0,PASS,
+forbidden_variables_present,none,PASS,Post-treatment or outcome-derived variables must not be controlled for
+constant_columns,none,PASS,
+treatment_values,"[0, 1]",PASS,
+treatment_active_in_pre_period,0,PASS,
+highly_correlated_pairs_gt_0.9,none,PASS,
+imbalanced_confounders_gt_0.25,3,INFO,Imbalance is why these variables must be controlled; see balance CSV
