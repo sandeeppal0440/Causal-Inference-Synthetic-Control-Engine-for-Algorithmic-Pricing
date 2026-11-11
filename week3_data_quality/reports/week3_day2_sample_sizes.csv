@@ -1,0 +1,5 @@
+analysis_period,is_treated_region,rows,regions,products,dates,group
+pre-treatment,0,6512,6,6,181,control regions
+pre-treatment,1,2172,2,6,181,treated regions
+treatment-period,0,2232,6,6,62,control regions
+treatment-period,1,744,2,6,62,treated regions
