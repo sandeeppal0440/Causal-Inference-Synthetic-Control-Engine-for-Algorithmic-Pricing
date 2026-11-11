@@ -1,0 +1,16 @@
+subset,rows,treated_rows_window,control_rows_window,treated_regions,max_covariate_missing,outlier_share,support_share,status,failures,warnings
+full_sample,11660,744,2232,2,0.0051,0.0202,0.007,WARN,none,weak_overlap
+pre_treatment_only,8684,0,0,2,0.0055,0.0222,0.007,FAIL,treated_rows<100;control_rows<100,weak_overlap
+treatment_window_only,2976,744,2232,2,0.004,0.0144,0.016,WARN,none,weak_overlap
+short_pre_window_last_90_days,7295,744,2232,2,0.0033,0.0185,0.025,WARN,none,weak_overlap
+exclude_region_R01,10202,372,2232,1,0.0047,0.0164,0.002,WARN,none,weak_overlap
+exclude_region_R04,10202,372,2232,1,0.0053,0.0172,0.0,WARN,none,weak_overlap
+exclude_missing_marketing_spend,11600,738,2226,2,0.0,0.0201,0.007,WARN,none,weak_overlap
+exclude_revenue_outliers,11424,720,2213,2,0.005,0.0,0.008,WARN,none,weak_overlap
+weekdays_only,8300,528,1584,2,0.0065,0.0169,0.019,WARN,none,weak_overlap
+exclude_competitor_promo_days,9040,562,1763,2,0.005,0.0215,0.015,WARN,none,weak_overlap
+category_Beauty,1944,124,372,2,0.0051,0.0195,0.122,WARN,none,weak_overlap
+category_Electronics,3886,248,744,2,0.0051,0.0206,0.06,WARN,none,weak_overlap
+category_Essentials,1944,124,372,2,0.0051,0.0206,0.113,WARN,none,weak_overlap
+category_Home,1944,124,372,2,0.0051,0.017,0.135,WARN,none,weak_overlap
+category_Lifestyle,1942,124,372,2,0.0051,0.0232,0.127,WARN,none,weak_overlap
