@@ -1,0 +1,11 @@
+check,value,status,rule
+train_ends_before_test_starts_with_gap,all folds ok,PASS,Train must end at least 7 days before test starts
+no_future_data_in_training,none,PASS,Latest training date must be earlier than the earliest test date
+test_blocks_disjoint_and_chronological,True,PASS,Each test block starts after the previous one ends
+no_row_in_both_train_and_test,0,PASS,date+region+product keys never shared
+all_regions_and_products_in_every_fold,all folds ok,PASS,Each train and test set covers all regions and products
+test_fold_size_consistency,1.154,PASS,Largest test fold at most 1.25x the smallest
+forbidden_variables_in_features,none,PASS,No post-treatment or outcome-derived features
+test_has_treated_rows_but_train_has_none,"[3, 4]",WARN,Models cannot learn treated behavior from training data
+folds_with_no_treated_test_rows,"[1, 2]",WARN,Such folds cannot evaluate treatment-effect stability
+test_fold_straddles_intervention_date,[3],WARN,Test block contains both pre and post treatment days

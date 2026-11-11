@@ -1,0 +1,6 @@
+fold,train_start,train_end,test_start,test_end,gap_days,train_rows,test_rows,train_treated_rows,test_treated_rows,train_regions,test_regions,train_products,test_products,key_overlap_rows,test_straddles_intervention
+1,2026-01-01,2026-03-31,2026-04-08,2026-05-07,8,4317,1440,0,0,8,8,6,6,0,False
+2,2026-01-01,2026-04-30,2026-05-08,2026-06-06,8,5757,1439,0,0,8,8,6,6,0,False
+3,2026-01-01,2026-05-30,2026-06-07,2026-07-06,8,7197,1440,0,72,8,8,6,6,0,True
+4,2026-01-01,2026-06-29,2026-07-07,2026-08-05,8,8636,1440,0,360,8,8,6,6,0,False
+5,2026-01-01,2026-07-29,2026-08-06,2026-08-31,8,10076,1248,348,312,8,8,6,6,0,False
