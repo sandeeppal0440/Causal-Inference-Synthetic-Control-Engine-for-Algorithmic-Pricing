@@ -1,0 +1,5 @@
+check,value,status
+segment_uses_forbidden_variable,none,PASS
+category_constant_within_product_id,0,PASS
+income_tier_constant_within_region_id,0,PASS
+segment_source_columns_allowed,none,PASS

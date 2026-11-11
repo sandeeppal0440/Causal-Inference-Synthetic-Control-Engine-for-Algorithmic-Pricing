@@ -1,0 +1,10 @@
+segment_type,segment,rows_total,treated_rows_window,control_rows_window,treated_regions,control_regions,max_covariate_missing,flags
+region_id,R01,1458,372,0,1,0,0.0082,NO_SUPPORT
+region_id,R02,1458,0,372,0,1,0.0,NO_SUPPORT
+region_id,R03,1458,0,372,0,1,0.0082,NO_SUPPORT
+region_id,R04,1458,372,0,1,0,0.0041,NO_SUPPORT
+region_id,R05,1458,0,372,0,1,0.0082,NO_SUPPORT
+region_id,R06,1456,0,372,0,1,0.0082,NO_SUPPORT
+region_id,R07,1458,0,372,0,1,0.0041,NO_SUPPORT
+region_id,R08,1456,0,372,0,1,0.0,NO_SUPPORT
+income_tier,low_income,5828,0,1488,0,4,0.0051,NO_SUPPORT
