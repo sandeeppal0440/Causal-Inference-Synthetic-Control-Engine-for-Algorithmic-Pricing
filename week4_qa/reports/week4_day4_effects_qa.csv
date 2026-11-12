@@ -1,0 +1,7 @@
+check,scope,value,status,rule
+segments_predefined,support table,25,INFO,Segments fixed before looking at effects
+segments_with_full_support,support table,16 of 25,WARN,Only these may show a segment-level effect
+multiple_comparison_level,support table,99.69% intervals for 16 segments (alpha 0.0031),INFO,Bonferroni-adjusted level if all supported segments are reported together
+estimates_rest_on_two_treated_regions,support table,R01 and R04,WARN,"Segment effects share the same 2 treated regions, so they are not independent"
+file_delivered,effects table (Harshitha Annamaneni),not found,PENDING,Run again when the ATE/CATE table arrives
+file_delivered,displayed estimates (Bhumika),not found,PENDING,Run again when the app's displayed values are exported
