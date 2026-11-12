@@ -1,0 +1,3 @@
+issue_id,check,scope,value,status,rule,owner
+C01,product_region_series_gaps,product-level charts,4 missing points,WARN,A chart for the affected region + product will show a gap: R06/P005/2026-03-09; R06/P006/2026-02-03; R08/P004/2026-02-20; R08/P005/2026-06-02,Nandini Ashok Bhole
+C02,file_delivered,counterfactual export (Mohamed Aadhil M.),not found,PENDING,Run again when the actual-vs-synthetic export arrives,Mohamed Aadhil M.
