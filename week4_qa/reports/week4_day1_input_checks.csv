@@ -1,0 +1,14 @@
+check,scope,value,status,rule
+required_columns,panel,all present,PASS,Every required column exists
+unique_keys,panel,0,PASS,date + region + product unique
+missingness,panel,max 0.00%,PASS,No required column above 5% missing
+non_positive_total_revenue,panel,0,PASS,Prices and revenue must be above zero
+non_positive_average_selling_price,panel,0,PASS,Prices and revenue must be above zero
+non_positive_competitor_avg_price,panel,0,PASS,Prices and revenue must be above zero
+dates_valid_and_in_range,panel,0,PASS,Dates parse and fall in 2026-01-01 to 2026-08-31
+date_continuity,panel,"4 missing of 11,664",WARN,"One row per region, product and day (gaps listed in week4_day1_date_gaps.csv)"
+subgroup_minimum_sizes,panel,9 of 25 segments flagged,WARN,Each segment needs 100+ treated and 100+ control rows and 2+ treated regions
+file_delivered,scenario_inputs (Sandeep Pal),not found: outputs/week4_scenario_inputs.csv,PENDING,Run again when the file arrives
+file_delivered,counterfactual (Mohamed Aadhil M.),not found: outputs/week4_counterfactual_series.csv,PENDING,Run again when the file arrives
+file_delivered,effects (Harshitha Annamaneni),not found: outputs/week4_ate_cate_estimates.csv,PENDING,Run again when the file arrives
+file_delivered,displayed_estimates (Bhumika),not found: outputs/week4_displayed_estimates.csv,PENDING,Run again when the file arrives
