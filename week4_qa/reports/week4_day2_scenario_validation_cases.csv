@@ -1,0 +1,12 @@
+case,status,causal_estimate_allowed,price_ratio,messages
+valid scenario,OK,True,0.909,valid scenario input
+negative price,ERROR,False,,Price must be above zero
+zero price,ERROR,False,,Price must be above zero
+text price,ERROR,False,,Price is missing or not a number
+missing price,ERROR,False,,Price is missing or not a number
+unknown product,ERROR,False,,Unknown product 'P999'
+unknown region,ERROR,False,,Unknown region 'R99'
+date out of range,ERROR,False,,Date outside 2026-01-01 to 2026-08-31
+price above observed range,UNSUPPORTED,False,1.653,"Price 60.00 is outside the observed range 28.19 to 37.70; no causal estimate for extrapolated prices | Price is 1.65x the competitor benchmark, outside the usual 0.86 to 1.06"
+price below observed range,UNSUPPORTED,False,0.275,"Price 10.00 is outside the observed range 28.19 to 37.70; no causal estimate for extrapolated prices | Price is 0.28x the competitor benchmark, outside the usual 0.86 to 1.06"
+low-income region,UNSUPPORTED,False,0.989,R07 is a low-income region with no treated observations; effect not supported
