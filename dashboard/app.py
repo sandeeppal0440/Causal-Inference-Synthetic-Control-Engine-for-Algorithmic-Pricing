@@ -1,9 +1,11 @@
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 
 from data.data_loader import load_dataset
 from utils.filters import apply_filters
 from data.comparison import build_comparison, DONOR_POOLS
+from data.causal_results import load_approved_causal_results
 
 
 st.set_page_config(
@@ -320,6 +322,212 @@ def actual_vs_donor_page():
     )
 
 
+def ate_cate_results_page():
+    st.title("ATE / CATE Results")
+
+    st.caption(
+        "View approved average and segment-level treatment effects, "
+        "confidence intervals and business interpretations."
+    )
+
+    try:
+        results = load_approved_causal_results()
+
+    except FileNotFoundError:
+        st.warning(
+            "ATE/CATE results are not available yet. "
+            "The result files or approval metadata are missing."
+        )
+
+        st.info(
+            "The project currently contains prepared CATE inputs. "
+            "CATE estimation has not yet been performed."
+        )
+
+        results = None
+
+    except PermissionError as error:
+        st.warning(str(error))
+        results = None
+
+    except (ValueError, pd.errors.ParserError) as error:
+        st.error(f"Unable to validate causal results: {error}")
+        results = None
+
+    if results is not None:
+        ate_df = results["ate"]
+        cate_df = results["cate"]
+        metadata = results["metadata"]
+
+        st.success("Approved causal results loaded successfully.")
+
+        st.caption(
+            f"Approval status: {metadata['approval_status']}"
+        )
+
+        st.divider()
+
+        st.subheader("Average Treatment Effect (ATE)")
+
+        for index, row in ate_df.iterrows():
+            st.markdown(f"**Outcome: {row['outcome']}**")
+
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                "ATE Estimate",
+                f"{row['estimate']:,.4f}"
+            )
+
+            col2.metric(
+                "Confidence Interval Lower",
+                f"{row['ci_lower']:,.4f}"
+            )
+
+            col3.metric(
+                "Confidence Interval Upper",
+                f"{row['ci_upper']:,.4f}"
+            )
+
+            st.caption(
+                f"Confidence level: {row['confidence_level']:.0%} | "
+                f"Estimator: {row['estimator']}"
+            )
+
+            if row["ci_lower"] > 0:
+                st.success(
+                    "The confidence interval is entirely above zero, "
+                    "indicating a positive estimated effect."
+                )
+
+            elif row["ci_upper"] < 0:
+                st.error(
+                    "The confidence interval is entirely below zero, "
+                    "indicating a negative estimated effect."
+                )
+
+            else:
+                st.warning(
+                    "The confidence interval includes zero. "
+                    "The estimated effect is statistically uncertain "
+                    "at the reported confidence level."
+                )
+
+        st.divider()
+
+        st.subheader("Conditional Average Treatment Effect (CATE)")
+
+        cate_display = cate_df.copy()
+
+        def classify_segment(row):
+            if row["ci_lower"] > 0:
+                return "Positive effect"
+
+            if row["ci_upper"] < 0:
+                return "Negative effect"
+
+            return "Uncertain effect"
+
+        cate_display["segment_effect"] = cate_display.apply(
+            classify_segment,
+            axis=1
+        )
+
+        st.dataframe(
+            cate_display,
+            width="stretch"
+        )
+
+        st.download_button(
+            label="Download CATE Results",
+            data=cate_display.to_csv(index=False).encode("utf-8"),
+            file_name="approved_cate_results.csv",
+            mime="text/csv"
+        )
+
+        st.subheader("Strategy Translation")
+
+        for _, row in cate_display.iterrows():
+            st.markdown(
+                f"**{row['segment_label']} "
+                f"({row['segment_type']})**"
+            )
+
+            if row["segment_effect"] == "Positive effect":
+                st.write(
+                    f"The estimated treatment effect on "
+                    f"{row['outcome']} is positive for this segment. "
+                    "Review the business impact and costs before "
+                    "considering pricing changes."
+                )
+
+            elif row["segment_effect"] == "Negative effect":
+                st.write(
+                    f"The estimated treatment effect on "
+                    f"{row['outcome']} is negative for this segment. "
+                    "Review the potential business impact before "
+                    "making pricing decisions."
+                )
+
+            else:
+                st.write(
+                    "The confidence interval includes zero. "
+                    "There is insufficient evidence of a clear "
+                    "positive or negative effect for this segment. "
+                    "Avoid making a strong pricing decision based "
+                    "on this estimate alone."
+                )
+
+        st.download_button(
+            label="Download Complete CATE Table",
+            data=cate_display.to_csv(index=False).encode("utf-8"),
+            file_name="cate_segment_analysis.csv",
+            mime="text/csv",
+            key="download_complete_cate"
+        )
+
+    else:
+        st.info(
+            "Strategy recommendations will become available "
+            "after ATE/CATE estimates are generated and approved."
+        )
+
+    st.divider()
+
+    st.subheader("Supporting Diagnostic Reports")
+
+    project_root = Path(__file__).resolve().parents[1]
+
+    diagnostic_files = {
+        "R01 Donor Diagnostics":
+            "data/processed/donor_diagnostics/donor_diagnostics_R01.csv",
+
+        "R04 Donor Diagnostics":
+            "data/processed/donor_diagnostics/donor_diagnostics_R04.csv",
+
+        "R01 Donor Sensitivity":
+            "data/processed/donor_sensitivity/donor_sensitivity_R01.csv",
+
+        "R04 Donor Sensitivity":
+            "data/processed/donor_sensitivity/donor_sensitivity_R04.csv"
+    }
+
+    for label, relative_path in diagnostic_files.items():
+        file_path = project_root / relative_path
+
+        if file_path.exists():
+            with open(file_path, "rb") as file:
+                st.download_button(
+                    label=f"Download {label}",
+                    data=file.read(),
+                    file_name=file_path.name,
+                    mime="text/csv",
+                    key=f"diagnostic_{label}"
+                )
+        else:
+            st.warning(f"{label} file is unavailable.")
+
+
 pages = [
     st.Page(home_page, title="Home", icon="🏠", default=True),
     st.Page(regional_daily_page, title="Daily Regional Data", icon="📅"),
@@ -327,7 +535,16 @@ pages = [
     st.Page(product_page, title="Product Data", icon="📦"),
     st.Page(transactions_page, title="Transactions", icon="📋"),
     st.Page(cate_page, title="CATE Inputs", icon="📊"),
-    st.Page(actual_vs_donor_page, title="Actual vs Donor Comparison", icon="📈")
+    st.Page(
+        actual_vs_donor_page,
+        title="Actual vs Donor Comparison",
+        icon="📈"
+    ),
+    st.Page(
+        ate_cate_results_page,
+        title="ATE/CATE Results",
+        icon="📊"
+    )
 ]
 
 navigation = st.navigation(pages)

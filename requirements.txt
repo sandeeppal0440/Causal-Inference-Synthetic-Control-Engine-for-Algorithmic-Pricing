@@ -5,3 +5,5 @@ jupyter>=1.0      # only for the notebook
 matplotlib>=3.7   # only for the notebook
 
 streamlit>=1.51,<2.0
+
+scipy>=1.14
