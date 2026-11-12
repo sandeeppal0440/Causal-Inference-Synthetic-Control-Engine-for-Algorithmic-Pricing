@@ -1,0 +1,12 @@
+figure,value
+panel_rows,11660.0
+distinct_dates,243.0
+treated_regions,2.0
+pre_treatment_rows,8684.0
+treated_rows_in_window,744.0
+control_rows_in_window,2232.0
+missing_marketing_spend_rows,60.0
+missing_region_product_days,4.0
+segments_total,25.0
+segments_fully_supported,16.0
+bonferroni_ci_level_percent,99.69

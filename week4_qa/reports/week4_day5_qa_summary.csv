@@ -1,0 +1,6 @@
+area,PASS,WARN,FAIL,PENDING,INFO
+inputs,7,2,0,4,0
+charts,9,1,0,1,0
+ATE/CATE,0,2,0,2,2
+scenarios,11,0,0,0,0
+report figures,0,0,0,1,0
